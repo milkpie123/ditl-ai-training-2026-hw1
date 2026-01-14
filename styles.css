@@ -1,0 +1,701 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #111111;
+  background-color: #f7f5ec;
+  transition: background-color 0.2s ease-out;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+body.hero-ideas-hover {
+  background-color: #F1CB59;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    display: none;
+  }
+
+  .page-mobile {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 20px;
+    padding: 100px 24px;
+  }
+
+  .hero-title {
+    margin: 0px;
+    padding: 0px;
+  }
+
+  ul li {
+    list-style: none;
+    font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+    margin-top: 20px;
+    font-size: clamp(62px, 6vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  .page-mobile .hero-cta {
+    align-self: center;
+  }
+}
+
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: #36885b;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  cursor: none;
+  transition: height 0.8s ease-out;
+}
+
+.nav-bar--hidden {
+  height: 70px;
+  align-items: center;
+  cursor: default;
+}
+
+.nav-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+}
+
+.nav-bar:hover .nav-cursor {
+  opacity: 1;
+}
+
+.nav-bar--hidden .nav-cursor {
+  display: none;
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  transition: padding 0.35s ease-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-bar--hidden .nav-inner {
+  padding: 0 24px;
+  justify-content: flex-start;
+}
+
+.nav-name {
+  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 64px;
+  color: #ffffff;
+  transition: font-size 0.35s ease-out, transform 0.3s ease-out, opacity 0.3s ease-out;
+  transform-origin: center bottom;
+  display: inline-block;
+  opacity: 1;
+}
+
+.nav-name--fade-out {
+  opacity: 0;
+}
+
+.nav-bar:not(.nav-bar--hidden) .nav-name--seesaw {
+  animation: seesaw 0.5s ease-in-out infinite;
+}
+
+@keyframes seesaw {
+  0%, 100% {
+    transform: rotate(2deg) scale(1.15);
+  }
+  50% {
+    transform: rotate(-2deg) scale(1.15);
+  }
+}
+
+.nav-bar--hidden .nav-name {
+  font-size: 20px;
+}
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 96px 24px 96px;
+}
+
+.page-mobile {
+  display: none;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.hero-content {
+  max-width: 1000px;
+  margin: auto 0;
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.hero-content--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-title {
+  margin: 0 0 30px;
+  font-size: clamp(84px, 6vw, 84px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.hero-title-display {
+  font-family: "Orelega One", "Times New Roman", serif;
+  font-size: 1.1em;
+  color: inherit;
+  transition: color 0.3s ease-out;
+  cursor: pointer;
+}
+
+.hero-title-display:hover {
+  color: #E74D89;
+  cursor: pointer;
+}
+
+.hero-title-ideas {
+  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+.hero-title-ideas:hover,
+.hero-title-ideas:focus {
+  cursor: pointer;
+}
+
+.hero-title-ideas--disabled {
+  pointer-events: none;
+}
+
+a .hero-title-location, 
+a.hero-title-location {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.hero-location-img {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  width: 200px;
+  height: auto;
+  transform: translate(8px, 8px);
+}
+
+.hero-location-img--visible {
+  opacity: 1;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  border-radius: 999px;
+  border: 1px solid #111111;
+  background-color: transparent;
+  padding: 12px 28px;
+  font-size: 24px;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.hero-cta:hover {
+  background-color: #111111;
+  color: #f7f5ec;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.skills {
+  margin: 120px 0;
+  position: relative;
+  min-height: 500px;
+}
+
+.skills-content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  column-gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 24px 0px;
+  position: relative;
+  left: 0;
+  top: 0;
+  min-height: 500px;
+}
+
+.skills-title {
+  font-family: "Orelega One", "Times New Roman", serif;
+  font-size: 84px;
+  line-height: normal;
+  color: #111111;
+  margin: 0;
+  position: relative;
+  left: 0;
+  top: 12px;
+}
+
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  left: 0;
+  top: 0;
+}
+
+li.skills-list-item {
+  text-decoration: none !important;
+  color: #111111 !important;
+}
+
+li.skills-list-item:hover {
+  text-decoration: underline;
+}
+
+.skills-canvas {
+  position: absolute;
+  right: -80px;
+  top: 20px;
+  width: 440px;
+  height: 342px;
+  z-index: -1;
+  background-color: #ffffff;
+  border: 1px solid #111111;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(0) rotate(2deg);
+  transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.skills-canvas--visible {
+  transform: scale(1) rotate(var(--rotation, 2deg));
+}
+
+.skills-canvas-label {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: #111111;
+  padding: 6px 12px;
+  pointer-events: none;
+  max-width: calc(100% - 32px);
+  word-wrap: break-word;
+}
+
+.skills-list li {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #111111 !important;
+  text-decoration: none !important;
+  letter-spacing: -0.96px;
+  cursor: pointer;
+  transition: color 0.2s ease-out;
+}
+
+.skills-list li:hover {
+  text-decoration: underline !important;
+}
+
+.skills-list li a {
+  text-decoration: none !important;
+  color: #111111 !important;
+}
+
+.skills-list li a:hover {
+  text-decoration: underline !important;
+}
+
+.board-section {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  column-gap: 32px;
+  position: relative;
+  min-height: 0px;
+  padding-top: 40px;
+}
+
+.board-title {
+  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+  "Liberation Mono", "Courier New", monospace;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: normal;
+  color: #111111;
+  position: relative;
+  margin: 0 0 24px;
+}
+
+.board-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  column-gap: 32px;
+}
+
+.board-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  row-gap: 24px;
+  min-width: 440px;
+}
+
+.tag-card {
+  padding: 6px 18px;
+  border-radius: 0;
+  border: 1px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 6px 6px 0 #36885b;
+  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 20px;
+  text-align: left;
+  color: #111111 !important;
+  cursor: pointer;
+  transition: border-width 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+.tag-card--selected {
+  border: 2px solid #111111;
+  background-color: #dddddd;
+}
+
+.tag-card-multiline {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.tag-card-content {
+  display: none;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #111111;
+  padding: 6px 12px;
+  pointer-events: none;
+  max-width: calc(100% - 32px);
+  word-wrap: break-word;
+}
+
+.board-canvas {
+  width: 440px;
+  height: 440px;
+  right: 120px;
+  border-radius: 0;
+  border: 1px solid #111111;
+  background-color: #ffffff;
+  width: 90%;
+  margin-left: auto;
+  padding: 24px;
+  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: left;
+  color: #111111;
+  cursor: default;
+}
+
+.bits-section {
+  margin-top: 96px;
+  margin-bottom: 20px;
+}
+
+.bits-title {
+  margin: 0 0 40px;
+  font-family: "Orelega One", "Times New Roman", serif;
+  font-size: 48px;
+}
+
+.bits-collage {
+  position: relative;
+  height: 1000px;
+  background-image: url(assets/bg.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.bits-img {
+  position: absolute;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tooltip shared styling (re-uses .tag-card look) */
+.bits-tooltip {
+  position: fixed;
+  z-index: 5;
+  max-width: 220px;
+  font-size: 14px;
+  padding-block: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, 8px);
+  transition: opacity 0.15s ease-out;
+  white-space: nowrap;
+}
+
+.bits-tooltip--visible {
+  opacity: 1;
+}
+
+
+/* Approximate positions & rotations from Figma */
+.bits-img--badge {
+  width: 180px;
+  height: 180px;
+  left: 140px;
+  top: 10px;
+  transform: rotate(-4deg);
+  transition: transform 0.2s;
+}
+
+@keyframes badge-bounce-rotate {
+  0% {
+    transform: rotate(-4deg);
+  }
+  30% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-2deg);
+  }
+  80% {
+    transform: rotate(-1deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+.bits-img--badge:hover,
+.bits-img--badge:focus {
+  animation: badge-bounce-rotate 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bits-img--photo {
+  width: 90px;
+  height: 115px;
+  left: 134px;
+  top: 430px;
+  transform: rotate(-8deg) translateY(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bits-img--camera {
+  width: 160px;
+  height: 170px;
+  left: 90px;
+  top: 440px;
+  transform: rotate(-7deg);
+}
+
+
+/* When hovering or focusing on camera, photo slides up 80px */
+.bits-polaroid:hover .bits-img--photo,
+.bits-polaroid:focus-within .bits-img--photo {
+  transform: rotate(-8deg) translateY(-80px);
+}
+
+.bits-img--cup {
+  width: 150px;
+  height: 164px;
+  left: 340px;
+  top: 240px;
+  transform: rotate(-8deg);
+  transition: transform 0.2s;
+}
+.bits-img--cup:hover {
+  transform: rotate(0deg) scale(1.25);
+}
+
+
+.bits-img--bunny {
+  width: 220px;
+  height: 122px;
+  right: 300px;
+  top: 240px;
+  transform: rotate(5deg);
+  transition: transform 0.2s;
+}
+@keyframes bunny-bounce {
+  0% { transform: rotate(5deg) translateY(0); }
+  20% { transform: rotate(5deg) translateY(-20px); }
+  40% { transform: rotate(5deg) translateY(0); }
+  60% { transform: rotate(5deg) translateY(-8px); }
+  80% { transform: rotate(5deg) translateY(0); }
+  100% { transform: rotate(5deg) translateY(0); }
+}
+.bits-img--bunny:hover {
+  animation: bunny-bounce 0.5s;
+}
+
+
+.bits-img--poster {
+  width: 205px;
+  height: 252px;
+  right: 40px;
+  top: 30px;
+  transform: rotate(4deg);
+  transition: transform 0.2s;
+}
+.bits-img--poster:hover {
+  transform: rotate(-1deg);
+}
+
+
+.bits-img--glass {
+  width: 160px;
+  height: 240px;
+  right: 60px;
+  top: 450px;
+  transform: rotate(3deg);
+  transition: transform 0.2s;
+}
+.bits-img--glass:hover {
+  transform: rotate(-4deg);
+}
+
+
+.bits-img--me {
+  width: 308px;
+  height: 420px;
+  left: 50%;
+  top: 610px;
+  transform: translateX(-50%) rotate(4deg);
+  transition: transform 0.2s;
+}
+.bits-img--me:hover {
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+
+@media (max-width: 900px) {
+  .board-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board-canvas {
+    order: -1;
+  }
+
+  .bits-collage {
+    height: 460px;
+  }
+
+  .bits-img {
+    transform: scale(0.9) translateX(-20px);
+    transform-origin: left bottom;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .board-canvas {
+    height: 320px;
+  }
+
+  .bits-collage {
+    height: 380px;
+  }
+}
+
+.footer {
+  background-color: #111111;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 0;
+  position: relative;
+  left: 0;
+  top: 0;
+}
+
+.footer-text {
+  font-family: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 16px;
+  color: #ffffff;
+  text-align: center;
+}
+
